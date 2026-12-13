@@ -219,7 +219,9 @@
   fetch('https://api.github.com/users/ourothai/repos?sort=pushed&per_page=12')
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (repos) {
-      var live = repos.filter(function (r) { return !r.archived; }).slice(0, 8);
+      var live = repos.filter(function (r) {
+        return !r.archived && r.name !== 'ourothai' && r.name !== 'ourothai.github.io';
+      }).slice(0, 8);
       if (!live.length) return;
       document.getElementById('repos').innerHTML = live.map(function (r) {
         var color = LANG_COLORS[r.language] || '#8b949e';
